@@ -1,0 +1,204 @@
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #0b1020 0%, #0a0e1c 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: 'Segoe UI', 'Poppins', 'Arial', system-ui, -apple-system, sans-serif;
+      padding: 1.5rem;
+      margin: 0;
+    }
+
+    /* main quiz container */
+    .quiz-box {
+      width: 100%;
+      max-width: 560px;
+      background: rgba(27, 27, 58, 0.85);
+      backdrop-filter: blur(2px);
+      border-radius: 2rem;
+      padding: 1.8rem 1.5rem 2rem;
+      text-align: center;
+      color: white;
+      box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(120, 100, 220, 0.2);
+      transition: all 0.2s ease;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .quiz-box h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #FFFFFF, #b7a9ff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 1.2rem;
+      border-bottom: 2px dashed rgba(255, 255, 255, 0.2);
+      display: inline-block;
+      padding-bottom: 0.3rem;
+    }
+
+    /* question area */
+    #question {
+      background: #0e1025;
+      padding: 1.2rem 0.8rem;
+      border-radius: 1.5rem;
+      margin: 1rem 0 1.2rem;
+      font-size: 1.45rem;
+      font-weight: 600;
+      line-height: 1.4;
+      box-shadow: inset 0 1px 4px rgba(0,0,0,0.4), 0 4px 8px rgba(0,0,0,0.2);
+      border: 1px solid #2c2e55;
+      word-break: break-word;
+    }
+
+    /* answers container grid */
+    #answers {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin: 1.5rem 0 1rem;
+    }
+
+    .option {
+      width: 100%;
+      background: #24264e;
+      border: none;
+      color: #f0f0ff;
+      font-size: 1rem;
+      font-weight: 500;
+      padding: 0.85rem 0.7rem;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      text-align: left;
+      padding-left: 1.5rem;
+      font-family: inherit;
+      letter-spacing: 0.3px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      border: 1px solid #3c3e72;
+    }
+
+    .option:hover {
+      background: #3a3d7c;
+      transform: scale(1.01);
+      border-color: #8b7eff;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.3);
+    }
+
+    .option:active {
+      transform: scale(0.98);
+      background: #2d2f63;
+    }
+
+    /* next button */
+    button:not(.option) {
+      background: linear-gradient(95deg, #6c5ce7, #4b3acf);
+      border: none;
+      padding: 0.9rem 1.8rem;
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: white;
+      border-radius: 60px;
+      cursor: pointer;
+      margin-top: 0.8rem;
+      margin-bottom: 0.5rem;
+      transition: all 0.2s;
+      box-shadow: 0 6px 14px rgba(80, 60, 200, 0.3);
+      width: 80%;
+      letter-spacing: 0.5px;
+    }
+
+    button:not(.option):hover {
+      background: linear-gradient(95deg, #7f6ef0, #5e4adf);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 22px rgba(80, 60, 200, 0.4);
+    }
+
+    button:not(.option):active {
+      transform: translateY(1px);
+    }
+
+    /* score display inside quiz (when active) */
+    #score {
+      margin-top: 1rem;
+      font-size: 1rem;
+      font-weight: 500;
+      background: rgba(0,0,0,0.5);
+      display: inline-block;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      backdrop-filter: blur(4px);
+    }
+
+    /* finish card specific styling */
+    .quiz-box h2 {
+      margin-top: 1rem;
+      font-size: 1.9rem;
+      background: linear-gradient(120deg, #e9daff, #cbbffb);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .quiz-box p {
+      font-size: 1.2rem;
+      margin: 0.8rem 0;
+      color: #cdc9ff;
+    }
+
+    /* restart button inside finished state */
+    .restart-btn {
+      background: #2b2d55;
+      border: 1px solid #a288ff;
+      padding: 0.7rem 1.5rem;
+      margin-top: 1rem;
+      font-size: 1rem;
+      border-radius: 3rem;
+      cursor: pointer;
+      transition: 0.2s;
+      font-weight: bold;
+      color: white;
+      width: auto;
+      display: inline-block;
+    }
+
+    .restart-btn:hover {
+      background: #42468a;
+      transform: scale(0.98);
+    }
+
+    /* feedback / subtle micro-interactions */
+    @keyframes gentlePop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.02); background: #4c43b3; }
+      100% { transform: scale(1); }
+    }
+
+    .option-click-feedback {
+      animation: gentlePop 0.18s ease;
+    }
+
+    /* responsive adjustments */
+    @media (max-width: 480px) {
+      .quiz-box {
+        padding: 1.3rem;
+      }
+      #question {
+        font-size: 1.25rem;
+      }
+      .option {
+        font-size: 0.9rem;
+        padding: 0.7rem 1rem;
+      }
+      button:not(.option) {
+        width: 100%;
+      }
+    }
